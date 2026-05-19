@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  
+  body {
+    @apply m-0 font-sans antialiased bg-slate-50/50 text-slate-900 transition-colors duration-300;
+  }
+
+  /* Custom scrollbar pour l'effet Premium Minimaliste */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700;
+  }
+}
+
+/* Rendu d'impression Haute Qualité pour le rapport clinique (Style Doctolib/Hôpital) */
+@media print {
+  aside, header, nav, button, .print-hidden {
+    display: none !important;
+  }
+  
+  body, main, div, article {
+    background: white !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
